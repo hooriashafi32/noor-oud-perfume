@@ -1,0 +1,50 @@
+:root { --black: #0a0a0a; --panel: #161412; --gold: #d4af61; --ivory: #f3ecdd; }
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: Jost, Arial, sans-serif; font-weight: 300; line-height: 1.7; background: var(--black); color: var(--ivory); }
+h1, h2, h3, .logo { font-family: "Cormorant Garamond", Georgia, serif; color: var(--gold); }
+a { color: inherit; text-decoration: none; }
+header { position: sticky; top: 0; z-index: 2; display: flex; flex-wrap: wrap; gap: 12px; justify-content: space-between; align-items: center; padding: 12px 6%; background: var(--black); border-bottom: 1px solid #d4af6155; }
+.logo { display: flex; align-items: center; gap: 10px; font-size: 1.8rem; }
+nav { display: flex; flex-wrap: wrap; align-items: center; gap: 20px; }
+.btn { display: inline-block; font: 500 .95rem Jost, Arial, sans-serif; padding: 9px 22px; border: 1px solid var(--gold); background: transparent; color: var(--gold); cursor: pointer; }
+.btn:hover, .btn.active { background: var(--gold); color: var(--black); }
+.hero { min-height: 85vh; display: flex; flex-wrap: wrap; justify-content: space-around; align-items: center; gap: 40px; padding: 60px 8%; background: radial-gradient(circle at 75% 50%, #4a3815, var(--black) 60%); }
+.hero h1 { font-size: clamp(3rem, 8vw, 6rem); line-height: 1.1; }
+.hero p { margin: 10px 0 28px; max-width: 420px; }
+.bottle { position: relative; width: 90px; height: 115px; margin-top: 35px; border: 2px solid var(--gold); border-radius: 26px 26px 10px 10px; background: linear-gradient(120deg, #fff4, var(--liquid, #8a5a14) 35%, #000); }
+.bottle::before { content: ""; position: absolute; left: 25%; bottom: 100%; width: 50%; height: 35px; background: linear-gradient(90deg, #8c6d2c, #f1d58e, #8c6d2c); }
+.bottle::after { content: "N"; position: absolute; inset: 30% 18%; display: grid; place-items: center; background: var(--black); color: var(--gold); font: 1.5em "Cormorant Garamond", serif; }
+.big { width: 200px; height: 260px; margin-top: 70px; font-size: 2rem; border-radius: 60px 60px 18px 18px; }
+.big::before { height: 70px; }
+main { max-width: 1150px; margin: auto; padding: 0 20px; }
+main section { padding: 80px 0 0; text-align: center; scroll-margin-top: 60px; }
+h2 { font-size: 2.6rem; margin-bottom: 20px; }
+h3 { font-size: 1.45rem; }
+.filters { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-bottom: 30px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 22px; }
+.card, .box { background: var(--panel); border: 1px solid #d4af6144; padding: 26px 18px; }
+.card { transition: transform .2s; }
+.card:hover { transform: translateY(-8px); border-color: var(--gold); }
+.card .bottle { margin: 40px auto 18px; }
+.price { font-size: 1.3rem; font-weight: 500; margin: 6px 0 12px; }
+.text { max-width: 640px; margin: 0 auto 30px; }
+details { max-width: 650px; margin: 0 auto 12px; padding: 16px; text-align: left; background: var(--panel); }
+summary { cursor: pointer; color: var(--gold); }
+footer { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 30px; margin-top: 90px; padding: 55px 8% 20px; background: var(--panel); border-top: 2px solid var(--gold); }
+.copy { grid-column: 1 / -1; text-align: center; padding-top: 18px; border-top: 1px solid #d4af6144; }
+dialog { margin: auto; width: min(440px, 92%); padding: 26px; text-align: center; background: var(--panel); color: var(--ivory); border: 1px solid var(--gold); }
+dialog::backdrop { background: #000c; }
+ul { list-style: none; }
+li { display: flex; justify-content: space-between; gap: 8px; padding: 8px 0; border-bottom: 1px solid #fff2; text-align: left; }
+li button { min-width: 30px; background: var(--gold); border: 0; cursor: pointer; }
+form { display: grid; gap: 10px; margin: 16px 0; }
+input { font: inherit; padding: 10px; background: var(--black); color: var(--ivory); border: 1px solid #d4af6177; }
+#receipt { padding: 18px; margin-bottom: 16px; border: 2px dashed var(--gold); }
+table { width: 100%; margin: 12px 0; border-collapse: collapse; text-align: left; }
+td, th { padding: 6px 0; border-bottom: 1px solid #fff2; }
+td:last-child, th:last-child { text-align: right; }
+@media print {
+  body > :not(#popup), #popup > :not(#receipt) { display: none !important; }
+  #popup, #receipt, #receipt * { background: #fff; color: #000; }
+}

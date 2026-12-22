@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Noor Oud | Perfume House</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600&family=Jost:wght@300;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <a class="logo" href="#home">
+    <svg width="44" height="44" viewBox="0 0 48 48" fill="none" stroke="#d4af61" stroke-width="2" aria-hidden="true"><path d="M24 2 46 24 24 46 2 24Z"/><path d="M24 11c7 9 9 13 9 17a9 9 0 0 1-18 0c0-4 2-8 9-17Z"/></svg>
+    Noor Oud
+  </a>
+  <nav><a href="#shop">Shop</a><a href="#notes">Scent guide</a><a href="#about">About</a><a href="#faq">FAQ</a><button class="btn" id="openCart">Cart (<span id="count">0</span>)</button></nav>
+</header>
+
+<section class="hero" id="home">
+  <div><h1>Wear a memory</h1><p>Rich oud, soft florals and fresh scents, bottled for every occasion.</p><a class="btn" href="#shop">Explore perfumes</a></div>
+  <div class="bottle big" aria-hidden="true"></div>
+</section>
+
+<main>
+  <section id="shop">
+    <h2>Our collection</h2>
+    <div class="filters">
+      <button class="btn active" data-filter="All">All</button><button class="btn" data-filter="Men">Men</button><button class="btn" data-filter="Women">Women</button>
+    </div>
+    <div class="grid" id="products"></div>
+  </section>
+
+  <section id="notes">
+    <h2>Find your scent</h2>
+    <div class="grid">
+      <article class="box"><h3>Woody</h3><p>Oud and sandalwood. Deep and warm, lovely for evenings and weddings.</p></article>
+      <article class="box"><h3>Floral</h3><p>Rose and jasmine. Soft and graceful for daytime gatherings.</p></article>
+      <article class="box"><h3>Fresh</h3><p>Citrus and sea notes. Light and clean for summer and office.</p></article>
+      <article class="box"><h3>Sweet</h3><p>Vanilla and amber. Cosy and rich for winter nights.</p></article>
+    </div>
+  </section>
+
+  <section id="about">
+    <h2>About Noor Oud</h2>
+    <p class="text">Noor Oud is a sample perfume house built around one idea: a good fragrance should suit the person and the moment. Choose a bottle, add it to your cart and get your receipt right away.</p>
+    <div class="grid">
+      <article class="box"><h3>50 ml bottles</h3><p>One easy size across the collection.</p></article>
+      <article class="box"><h3>Gift ready</h3><p>Every order is packed in a black and gold box.</p></article>
+      <article class="box"><h3>Cash on delivery</h3><p>Pay when your parcel arrives.</p></article>
+    </div>
+  </section>
+
+  <section id="faq">
+    <h2>Questions</h2>
+    <details><summary>How long does delivery take?</summary><p>Usually 3 to 5 working days.</p></details>
+    <details><summary>How can I make a scent last longer?</summary><p>Spray on moisturised skin, on your wrists and neck, and do not rub.</p></details>
+    <details><summary>How do I pay?</summary><p>Cash on delivery.</p></details>
+  </section>
+</main>
+
+<footer>
+  <div><h3>Noor Oud</h3><p>Fragrance for every occasion. A sample shop made for a web development assignment.</p></div>
+  <div><h3>Explore</h3><p><a href="#shop">Shop</a><br><a href="#notes">Scent guide</a><br><a href="#faq">FAQ</a></p></div>
+  <div><h3>Visit</h3><p>Every day<br>11 am to 10 pm</p></div>
+  <div><h3>Contact</h3><p>hello@example.com<br>0300 0000000</p></div>
+  <p class="copy">© 2026 Noor Oud. All rights reserved.</p>
+</footer>
+
+<dialog id="cart">
+  <h2>Your cart</h2>
+  <ul id="items"></ul>
+  <h3>Total: Rs <span id="total">0</span></h3>
+  <form id="orderForm">
+    <input name="customer" placeholder="Your name" aria-label="Your name" required>
+    <input name="phone" type="tel" placeholder="Phone, e.g. 03001234567" aria-label="Phone" pattern="03[0-9]{9}" required>
+    <input name="address" placeholder="Delivery address" aria-label="Delivery address" required>
+    <button class="btn">Place order</button>
+  </form>
+  <p id="status" role="status"></p>
+  <button class="btn" data-close>Close</button>
+</dialog>
+
+<dialog id="popup">
+  <div id="receipt"></div>
+  <button class="btn" id="print">Print / Save receipt</button>
+  <button class="btn" data-close>Close</button>
+</dialog>
+<script src="script.js"></script>
+</body>
+</html>
